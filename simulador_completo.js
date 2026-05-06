@@ -3,13 +3,13 @@
   let clientes = [];
   let creditos = [];
 
-  let tasaInteres = 15;
+  let tasaConfigurada = 15;
   let clienteSeleccionado = null;
   let cuotaCalculada = 0;
   let montoCalculado = 0;
   let plazoCalculado = 0;
   let creditoAprobado = false;
-
+  let clienteCredito = null;
   
 //Para recuperar o mostrar información usar los métodos de la clase utilitarios, puede agregar métodos adicionales en utilitarios
 
@@ -21,6 +21,10 @@ listaClass.remove("activa");
 let componente2 = document.getElementById("clientes");
 let listaClass2 = componente2.classList;
 listaClass2.remove("activa");
+
+let componente3 = document.getElementById("credito");
+let listaClass3 = componente3.classList;
+listaClass3.remove("activa");
 
 }
 
@@ -38,7 +42,9 @@ listaClass.add("activa"); //activa
 function guardarTasa(){
     let tasa = recuperarFloat("tasaInteres");
     
+    
     if(tasa >= 10 && tasa <= 20){
+        tasaConfigurada = tasa;
         mostrarTexto("mensajeTasa", "Tasa configurada correctamente: " + tasa + "%");
     } else {
         mostrarTexto("mensajeTasa", "La tasa debe estar entre 10% y 20%");
@@ -149,4 +155,65 @@ function limpiar(){
     mostrarTextoEnCaja("ingresos", "");
     mostrarTextoEnCaja("egresos", "");
 
+}
+
+function buscarClienteCredito(){
+    // Paso 1: leer la cédula del input "buscarCedulaCredito"
+    let cedula = recuperaraTexto("buscarCedulaCredito");
+    
+    // Paso 2: buscar el cliente con buscarCliente(...)
+    let cliente = buscarCliente(cedula);
+    
+    // Paso 3: el if/else que decide qué hacer
+    if(cliente === null){
+        document.getElementById("datosClienteCredito").innerHTML = "CLIENTE NO ENCONTRADO";
+    } else {
+        clienteCredito = cliente;
+        let datos = "<h3>Datos del Cliente</h3>" +
+                    "<p><strong>Cédula:</strong>" + cliente.cedula + "</p>" +
+                    "<p><strong>Nombre:</strong>" + cliente.nombre + "</p>" +
+                    "<p><strong>Apellido:</strong>" + cliente.apellido + "</p>" +
+                    "<p><strong>Ingresos:</strong>" + cliente.ingresos + "</p>" +
+                    "<p><strong>Egresos:</strong>" + cliente.egresos + "</p>";
+        
+        // Insertar datos en el DOM
+        document.getElementById("datosClienteCredito").innerHTML = datos;
+    }
+}
+
+function calcularCredito(){
+    // Paso 1: leer datos del formulario
+    let monto = recuperarFloat("montoCredito");
+    let plazo = recuperarFloat("plazoCredito");
+    
+    // Paso 2: obtener ingresos y egresos del cliente seleccionado
+    let ingresos = clienteCredito.ingresos;
+    let egresos = clienteCredito.egresos;
+    
+    // Paso 3: usar las funciones de cálculo
+    let disponible = calcularDisponible(ingresos, egresos);
+    let capacidad = calcularCapacidadDePago(disponible);
+    let interes = calcularInteresSimple(monto, tasaConfigurada, plazo);
+    let total = calcularTotalPagar(monto, interes);
+    let cuota = calcularCuotaMensual(total, plazo);
+    let aprobado = aprobarCredito(capacidad, cuota);
+    
+    // Paso 4: mostrar resultados en pantalla
+    let resultado;
+         if(aprobado === true){
+           resultado = "APROBADO";
+           document.getElementById("resultadoCredito").className = "aprobado";
+           } else {
+           resultado = "RECHAZADO";
+           document.getElementById("resultadoCredito").className = "rechazado";
+}
+
+
+    let salida = "Capacidad de pago: " + capacidad + "<br>" +
+                 "Total a Pagar: " + total + "<br>" +
+                 "Cuota Mensual: " + cuota + "<br>" +
+                 "Resultado: " + resultado + "<br>";
+
+                // 4c. Insertar en el DOM
+document.getElementById("resultadoCredito").innerHTML = salida;
 }

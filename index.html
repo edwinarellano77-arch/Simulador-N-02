@@ -15,9 +15,11 @@
   <button onclick="mostrarSeccion('parametros')">Parámetros</button>
   <button onclick="mostrarSeccion('clientes')">Clientes</button>
   <button onclick="mostrarSeccion('credito')">Solicitar Credito</button>
+  <button onclick="mostrarSeccion('listaCreditos')">Credito Registrado</button>
+   
 </nav>
 
-<section id="parametros" class="activa">
+<section id="parametros">
   <h2>Configurar Parámetros</h2>
 
   <label>Tasa de interés:</label>
@@ -30,7 +32,7 @@
   <p id="mensajeTasa"></p>
 </section>
 
-<section id="clientes" class="activa">
+<section id="clientes">
   <h2>Registro de Clientes</h2>
 
   <input type="text" id="cedula" placeholder="Cedula">
@@ -62,7 +64,7 @@
   </table>
 </section>
 
-<section id="credito" class="activa">
+<section id="credito">
   <h2>Solicitar Crédito</h2>
 
   <input type="text" id="buscarCedulaCredito">
@@ -78,10 +80,37 @@
   <button onclick="calcularCredito()">Calcular crédito</button>
 
   <div id="resultadoCredito"></div>
+  
 
-  <button id="btnSolicitarCredito" onclick="solicitarCredito()" disabled>
-    Solicitar crédito
+  <button id="btnSolicitarCredito" onclick="asignarCredito()" disabled>
+    Asignar crédito
   </button>
+</section>
+
+
+<section id="listaCreditos">
+  <h2>Créditos Registrados</h2>
+
+  <input type="text" id="buscarCedulaListado" >
+  <button onclick="buscarCreditosCliente()">Buscar</button>
+  <button onclick="pintarCreditos(creditos)">Ver todos</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cédula</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Monto</th>
+        <th>Tasa</th>
+        <th>Plazo</th>
+        <th>Cuota</th>
+      </tr>
+    </thead>
+    <tbody id="tablaCreditos">
+       
+    </tbody>
+  </table>
 </section>
 
 

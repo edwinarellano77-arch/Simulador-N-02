@@ -1,121 +1,142 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <title>Sistema de Créditos</title>
 </head>
+
 <body>
 
-<header>
-  <h1>Sistema Básico de Créditos</h1>
-   <link rel="stylesheet" href="simulador_completo.css">
-</header>
+  <header>
+    <h1>Sistema Básico de Créditos</h1>
+    <link rel="stylesheet" href="simulador_completo.css">
+  </header>
 
-<nav>
-  <button onclick="mostrarSeccion('parametros')">Parámetros</button>
-  <button onclick="mostrarSeccion('clientes')">Clientes</button>
-  <button onclick="mostrarSeccion('credito')">Solicitar Credito</button>
-  <button onclick="mostrarSeccion('listaCreditos')">Credito Registrado</button>
-   
-</nav>
+  <nav>
+    <button onclick="mostrarSeccion('parametros')">Parámetros</button>
+    <button onclick="mostrarSeccion('clientes')">Clientes</button>
+    <button onclick="mostrarSeccion('credito')">Solicitar Credito</button>
+    <button onclick="mostrarSeccion('listaCreditos')">Credito Registrado</button>
+    <button onclick="mostrarSeccion('acercaDe')">Acerca de</button>
+  </nav>
 
-<section id="parametros">
-  <h2>Configurar Parámetros</h2>
+  <section id="parametros">
+    <h2>Configurar Parámetros</h2>
 
-  <label>Tasa de interés:</label>
-  <input type="number" id="tasaInteres" min="10" max="20" value="15">
-  <span>%</span>
+    <label>Tasa de interés:</label>
+    <input type="number" id="tasaInteres" min="10" max="20" value="15">
+    <span>%</span>
 
-  <br>
-  <button onclick="guardarTasa()">Guardar tasa</button>
+    <br>
+    <button onclick="guardarTasa()">Guardar tasa</button>
 
-  <p id="mensajeTasa"></p>
-</section>
+    <p id="mensajeTasa"></p>
 
-<section id="clientes">
-  <h2>Registro de Clientes</h2>
+    <br>
+    <label>MONTO MAXIMO DE CREDITOS: $</label>
+    <input type="number" id="montoMaximo">
+    <br>
+    <button onclick="guardarMontoMaximo()">Guardar</button>
+    <p id="mensajeMonto"></p>
+  </section>
 
-  <input type="text" id="cedula" placeholder="Cedula">
-  <input type="text" id="nombre" placeholder="Nombre">
-  <input type="text" id="apellidos" placeholder="Apellido">
-  <input type="number" id="ingresos" placeholder="Ingresos">
-  <input type="number" id="egresos" placeholder="Egresos">
+  <section id="clientes">
+    <h2>Registro de Clientes</h2>
 
-  <br>
+    <input type="text" id="cedula" placeholder="Cedula">
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="text" id="apellidos" placeholder="Apellido">
+    <input type="number" id="ingresos" placeholder="Ingresos">
+    <input type="number" id="egresos" placeholder="Egresos">
+    <input type="text" id="telefono" placeholder="Telefono">
 
-  <button onclick="guardarCliente()">Guardar cliente</button>
-  <button onclick="limpiar()">Limpiar</button>
+    <br>
 
-  <table>
-    <thead>
-      <tr>
+    <button onclick="guardarCliente()">Guardar cliente</button>
+    <button onclick="limpiar()">Limpiar</button>
 
-        <th>Cédula</th>
-        <th>Nombre</th>
-        <th>Apellido</th>
-        <th>Ingresos</th>
-        <th>Egresos</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody id="tablaClientes">
-       
-    </tbody>
-  </table>
-</section>
+    <table>
+      <thead>
+        <tr>
 
-<section id="credito">
-  <h2>Solicitar Crédito</h2>
+          <th>Cédula</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Ingresos</th>
+          <th>Egresos</th>
+          <th>Acciones</th>
+          <th>Telefono</th>
+        </tr>
+      </thead>
+      <tbody id="tablaClientes">
 
-  <input type="text" id="buscarCedulaCredito">
-  <button onclick="buscarClienteCredito()">Buscar cliente</button>
+      </tbody>
+    </table>
+  </section>
 
-  <div id="datosClienteCredito" class="card"></div>
+  <section id="credito">
+    <h2>Solicitar Crédito</h2>
 
-  <input type="number" id="montoCredito" placeholder="Monto">
-  <input type="number" id="plazoCredito" placeholder="Plazo">
+    <input type="text" id="buscarCedulaCredito">
+    <button onclick="buscarClienteCredito()">Buscar cliente</button>
 
-  <br>
+    <div id="datosClienteCredito" class="card"></div>
 
-  <button onclick="calcularCredito()">Calcular crédito</button>
+    <input type="number" id="montoCredito" placeholder="Monto">
+    <input type="number" id="plazoCredito" placeholder="Plazo">
 
-  <div id="resultadoCredito"></div>
-  
+    <br>
 
-  <button id="btnSolicitarCredito" onclick="asignarCredito()" disabled>
-    Asignar crédito
-  </button>
-</section>
+    <button onclick="calcularCredito()">Calcular crédito</button>
 
-
-<section id="listaCreditos">
-  <h2>Créditos Registrados</h2>
-
-  <input type="text" id="buscarCedulaListado" >
-  <button onclick="buscarCreditosCliente()">Buscar</button>
-  <button onclick="pintarCreditos(creditos)">Ver todos</button>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Cédula</th>
-        <th>Nombre</th>
-        <th>Apellido</th>
-        <th>Monto</th>
-        <th>Tasa</th>
-        <th>Plazo</th>
-        <th>Cuota</th>
-      </tr>
-    </thead>
-    <tbody id="tablaCreditos">
-       
-    </tbody>
-  </table>
-</section>
+    <div id="resultadoCredito"></div>
 
 
+    <button id="btnSolicitarCredito" onclick="asignarCredito()" disabled>
+      Asignar crédito
+    </button>
+  </section>
 
-<script src="simulador_completo.js"></script>
-<script src="utilitarios.js"></script>
+
+  <section id="listaCreditos">
+    <h2>Créditos Registrados</h2>
+
+    <input type="text" id="buscarCedulaListado">
+    <button onclick="buscarCreditosCliente()">Buscar</button>
+    <button onclick="pintarCreditos(creditos)">Ver todos</button>
+    <button onclick="creditosVIP()">Créditos VIP</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Cédula</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Monto</th>
+          <th>Tasa</th>
+          <th>Plazo</th>
+          <th>Cuota</th>
+        </tr>
+      </thead>
+      <tbody id="tablaCreditos">
+
+      </tbody>
+    </table>
+  </section>
+
+  <section id="acercaDe">
+    <h2>Acerca de</h2>
+    <h3>Edwin Arellano</h3>
+    <p><strong>Carrera:</strong> Programacion 01</p>
+    <p><strong>Frase personal:</strong> "Nunca te detengas ante los obstaculos de la vida"</p>
+    <p><strong>GitHub:</strong> github.com/edwinarellano77-arch</p>
+    <p><strong>Email:</strong> [edwinarellano77@gmail.com]</p>
+
+  </section>
+
+  <script src="simulador_completo.js"></script>
+  <script src="utilitarios.js"></script>
 </body>
+
 </html>
